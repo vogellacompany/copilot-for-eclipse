@@ -18,6 +18,8 @@
 		<!-- Kill a forked test JVM that stops making progress instead of letting it stall the build
 		     indefinitely; tycho-surefire reads this as forkedProcessTimeoutInSeconds. -->
 		<surefire.timeout>900</surefire.timeout>
+		<!-- PGP signing of the update site is off by default, the update-site workflow enables it with -Dgpg.skip=false -->
+		<gpg.skip>true</gpg.skip>
 	</properties>
 
 	<modules>

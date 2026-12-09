@@ -13,6 +13,24 @@
 
     <build>
     <plugins>
+      <!-- Signs the p2 artifacts: key file from -Dtycho.pgp.signer.bc.secretKeys, passphrase from MAVEN_GPG_PASSPHRASE -->
+      <plugin>
+        <groupId>org.eclipse.tycho</groupId>
+        <artifactId>tycho-gpg-plugin</artifactId>
+        <version>${tycho-version}</version>
+        <executions>
+          <execution>
+            <id>pgp-sign</id>
+            <phase>package</phase>
+            <goals>
+              <goal>sign-p2-artifacts</goal>
+            </goals>
+            <configuration>
+              <signer>bc</signer>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
       <plugin>
         <groupId>org.eclipse.tycho</groupId>
         <artifactId>tycho-p2-director-plugin</artifactId>
