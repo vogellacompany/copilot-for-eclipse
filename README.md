@@ -6,6 +6,17 @@ This branch carries patches on top of upstream that are not merged yet, and is p
 In Eclipse, add it under **Help > Install New Software > Add**.
 Jenkins rebuilds it on every push to `vogella-patches`.
 
+### How the site is built
+
+The branch is upstream `main` plus the open vogella pull requests, cherry-picked one commit each, plus the `Jenkinsfile`.
+To sync, fetch upstream, rebase the branch onto `origin/main` and force-push it.
+The Jenkins job `copilot-update-site` on bertrax.vogella.com runs the `Jenkinsfile` on a push (GitHub hook) or on a change found by polling every 15 minutes.
+It runs `npm i -f` in `com.microsoft.copilot.eclipse.core/copilot-agent`, then `./mvnw clean verify -DskipTests -Dtycho.baseline.replace=none` with JDK 21.
+Then it rsyncs `com.microsoft.copilot.eclipse.repository/target/repository/` over ssh to `/var/www/vhosts/vogella/www/copilot/` on vogella.com, with `--delete`, so only the newest build stays.
+GitHub Pages cannot host it, because the agent jars are over its 100 MB file limit.
+The site is unsigned, since Jenkins has no PGP key and `gpg.skip` is set in the root `pom.xml`.
+To build locally, run the same two commands, and add the folder `com.microsoft.copilot.eclipse.repository/target/repository` as a local site.
+
 GitHub Copilot for Eclipse brings AI-assisted coding to the Eclipse IDE with these core capabilities:
 
 - **Code completions** for in-editor suggestions from code context or natural-language comments.
