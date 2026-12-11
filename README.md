@@ -1,5 +1,11 @@
 # GitHub Copilot for Eclipse
 
+## vogella build
+
+This branch carries patches on top of upstream that are not merged yet, and is published as a p2 update site with the newest build only: https://www.vogella.com/copilot/
+In Eclipse, add it under **Help > Install New Software > Add**.
+Jenkins rebuilds it on every push to `vogella-patches`.
+
 GitHub Copilot for Eclipse brings AI-assisted coding to the Eclipse IDE with these core capabilities:
 
 - **Code completions** for in-editor suggestions from code context or natural-language comments.
